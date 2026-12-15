@@ -14,19 +14,19 @@ import { useI18n } from '@/i18n';
 import { formatIDR, formatIDRRange, percent } from '@/lib/format';
 import { summarize } from '@/lib/stats';
 import { useCatalog } from '@/store/catalog';
-import { useCarReviews } from '@/store/reviews';
+import { useMotorcycleReviews } from '@/store/reviews';
 import { ASPECTS } from '@/types';
 
-export default function CarScreen() {
+export default function MotorcycleScreen() {
   const { id } = useLocalSearchParams<{ id: string }>();
-  const { getCar, loading } = useCatalog();
-  const car = getCar(id);
-  const reviews = useCarReviews(id);
+  const { getMotorcycle, loading } = useCatalog();
+  const bike = getMotorcycle(id);
+  const reviews = useMotorcycleReviews(id);
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const { t } = useI18n();
 
-  if (!car) {
+  if (!bike) {
     return (
       <ThemedView style={[styles.flex, styles.center]}>
         <ThemedText>{loading ? t('loading') : '404'}</ThemedText>
@@ -36,22 +36,22 @@ export default function CarScreen() {
 
   const summary = summarize(reviews);
   const photos = reviews.flatMap((r) => r.photos);
-  const goWrite = () => router.push({ pathname: '/review/new', params: { carId: car.id } });
+  const goWrite = () => router.push({ pathname: '/review/new', params: { motorcycleId: bike.id } });
 
   return (
     <ThemedView style={styles.flex}>
-      <Stack.Screen options={{ title: `${car.brand} ${car.model}` }} />
+      <Stack.Screen options={{ title: `${bike.brand} ${bike.model}` }} />
       <ScrollView contentContainerStyle={[styles.content, { paddingBottom: insets.bottom + Spacing.six }]}>
-        <View style={[styles.hero, { backgroundColor: car.tint }]}>
-          <ThemedText style={styles.heroBrand}>{car.brand.toUpperCase()}</ThemedText>
-          <ThemedText style={styles.heroModel}>{car.model}</ThemedText>
+        <View style={[styles.hero, { backgroundColor: bike.tint }]}>
+          <ThemedText style={styles.heroBrand}>{bike.brand.toUpperCase()}</ThemedText>
+          <ThemedText style={styles.heroModel}>{bike.model}</ThemedText>
           <ThemedText style={styles.heroMeta}>
-            {t(`bodyType_${car.bodyType}`)} · {car.generation}
+            {t(`category_${bike.category}`)} · {bike.generation}
           </ThemedText>
         </View>
 
         <View style={{ gap: Spacing.two }}>
-          <VoteButtons carId={car.id} size="large" />
+          <VoteButtons motorcycleId={bike.id} size="large" />
           <ThemedText type="small" themeColor="textSecondary">
             {t('quickVoteHint')}
           </ThemedText>
@@ -77,7 +77,7 @@ export default function CarScreen() {
               <View style={[styles.priceBox, { backgroundColor: theme.backgroundElement }]}>
                 <PriceRow label={t('average')} value={formatIDR(summary.avgPaidIDR)} bold />
                 <PriceRow label={t('range')} value={formatIDRRange(summary.minPaidIDR, summary.maxPaidIDR)} />
-                <PriceRow label={t('newPriceRange')} value={formatIDRRange(car.priceMinIDR, car.priceMaxIDR)} />
+                <PriceRow label={t('newPriceRange')} value={formatIDRRange(bike.priceMinIDR, bike.priceMaxIDR)} />
               </View>
             </Section>
 
@@ -122,7 +122,7 @@ export default function CarScreen() {
               {t('beFirst')}
             </ThemedText>
             <ThemedText type="small" themeColor="textSecondary">
-              {t('newPriceRange')}: {formatIDRRange(car.priceMinIDR, car.priceMaxIDR)}
+              {t('newPriceRange')}: {formatIDRRange(bike.priceMinIDR, bike.priceMaxIDR)}
             </ThemedText>
             <PrimaryButton label={t('writeReviewForThis')} onPress={goWrite} />
           </View>

@@ -1,12 +1,12 @@
 import { ASPECTS, type Aspect, type Review } from '@/types';
 
-export type CarSummary = {
+export type MotorcycleSummary = {
   count: number;
   avgOverall: number;
   /** Share of owners who said "worth the money" (0–1). */
   worthYes: number;
   worthNo: number;
-  /** Share of owners who would buy the same car again (0–1). */
+  /** Share of owners who would buy the same bike again (0–1). */
   buyAgain: number;
   avgPaidIDR: number;
   minPaidIDR: number;
@@ -16,7 +16,7 @@ export type CarSummary = {
   topCons: { text: string; count: number }[];
 };
 
-export function summarize(reviews: Review[]): CarSummary | null {
+export function summarize(reviews: Review[]): MotorcycleSummary | null {
   const n = reviews.length;
   if (n === 0) return null;
 

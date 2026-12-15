@@ -33,7 +33,7 @@ const ReviewsContext = createContext<ReviewsStore | null>(null);
 type PhotoRow = { id: string; storage_path: string; caption: string | null; sentiment: ReviewPhoto['sentiment']; position: number };
 type ReviewRow = {
   id: string;
-  car_id: string;
+  motorcycle_id: string;
   user_id: string;
   model_year: number;
   variant: string | null;
@@ -61,7 +61,7 @@ const SELECT = '*, profiles(display_name), review_photos(id, storage_path, capti
 function fromRow(r: ReviewRow): Review {
   return {
     id: r.id,
-    carId: r.car_id,
+    motorcycleId: r.motorcycle_id,
     userId: r.user_id,
     authorName: r.profiles?.display_name ?? '—',
     modelYear: r.model_year,
@@ -92,7 +92,7 @@ function fromRow(r: ReviewRow): Review {
 
 function toRow(input: NewReview) {
   return {
-    car_id: input.carId,
+    motorcycle_id: input.motorcycleId,
     model_year: input.modelYear,
     variant: input.variant ?? null,
     price_paid_idr: input.pricePaidIDR,
@@ -175,7 +175,7 @@ export function ReviewsProvider({ children }: { children: ReactNode }) {
 
   const reload = useCallback(async () => {
     if (!supabase) return;
-    // Fine for the beta (a few thousand reviews). Later: paginate and use the car_stats view.
+    // Fine for the beta (a few thousand reviews). Later: paginate and use the motorcycle_stats view.
     const { data, error: err } = await supabase
       .from('reviews')
       .select(SELECT)
@@ -213,7 +213,7 @@ export function ReviewsProvider({ children }: { children: ReactNode }) {
       .select('id')
       .single();
     if (err) {
-      // 23505 = unique violation: this user already reviewed this car.
+      // 23505 = unique violation: this user already reviewed this bike.
       return { ok: false, error: err.code === '23505' ? 'alreadyReviewed' : 'saveFailed', detail: err.message };
     }
     const photoProblem = await syncPhotos(userId, data.id, input.photos, []);
@@ -264,6 +264,6 @@ export function useReviews(): ReviewsStore {
   return ctx;
 }
 
-export function useCarReviews(carId: string | undefined): Review[] {
-  return useReviews().reviews.filter((r) => r.carId === carId);
+export function useMotorcycleReviews(motorcycleId: string | undefined): Review[] {
+  return useReviews().reviews.filter((r) => r.motorcycleId === motorcycleId);
 }

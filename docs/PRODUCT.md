@@ -1,12 +1,16 @@
 # Ürün notları ve yol haritası
 
 ## Tek cümlelik tanım
-Endonezya'da araba almak isteyen birine, o arabanın gerçek sahiplerinin **ödediği fiyatı** ve **"parasına değdi mi?"** cevabını tek sayfada gösteren, reklamsız bir platform.
+Endonezya'da motosiklet almak isteyen birine, o motosikletin gerçek sahiplerinin **ödediği fiyatı** ve **"parasına değdi mi?"** cevabını tek sayfada gösteren, reklamsız bir platform.
 
-## Neden araba ve neden Endonezya
-- Araba pahalı bir alım. Pişmanlık maliyeti yüksek olduğu için insanlar almadan önce araştırma yapıyor.
+## Neden motosiklet ve neden Endonezya
+> Aralık 2026 kararı: uygulama arabadan motosiklete geçti. Odak her çeşit motosiklet.
+
+- Endonezya dünyanın en büyük motosiklet pazarlarından biri: yılda ~6 milyon yeni satış (arabanın ~6 katı), yollarda 120 milyonun üzerinde motosiklet. Yorum yazabilecek kitle çok daha büyük, bu da boş platform sorununu hafifletir.
+- Motosiklet çoğu aile için en büyük ikinci harcama ve günlük geçim aracı (ojol, kurye). Yanlış alımın bedeli ağır.
+- Honda ve Yamaha yeni satışların ~%90'ını yapıyor: 25–30 modelle pazarın büyük kısmı kapsanır.
+- Risk: motosiklet arabadan ucuz olduğu için alım öncesi araştırma daha kısa olabilir. Bu yüzden içerik kısa ve hızlı okunur olmalı ("değdi mi?" yüzdesi, en sık şikayetler).
 - Bugünkü kaynakların sorunları var. YouTube'daki incelemeler kısa süreli test sürüşlerine dayanıyor ve çoğu sponsorlu. OLX ilan sitesi; sahiplerin uzun süreli deneyimini göstermiyor ve reklamla dolu.
-- Pazarda Avanza, Xenia, Innova ve Xpander gibi az sayıda ama çok satan model var. Bu yüzden ilk etapta yaklaşık 30–40 modelle pazarın büyük kısmı kapsanabilir.
 
 ## Değişmez ilkeler
 1. **Reklam yok, ücretli yorum yok.** Markalardan para alınırsa güven biter.
@@ -17,8 +21,8 @@ Endonezya'da araba almak isteyen birine, o arabanın gerçek sahiplerinin **öde
 ## Dürüst risk listesi
 | Risk | Neden önemli | Plan |
 |---|---|---|
-| **Boş platform (cold start)** | Yorum olmazsa kullanıcı gelmez, kullanıcı gelmezse yorum olmaz. En büyük risk bu. | İlk 200–300 yorumu elle topla: kendi çevren, araba Facebook grupları, Kaskus, araç sahibi kulüpleri (ör. Innova Community, Xpander Club). |
-| **Sahte yorum** | Bayiler kendi arabalarını övüp rakipleri kötüleyebilir. | "Doğrulanmış alıcı" rozeti (STNK veya fatura fotoğrafı, kişisel bilgiler gizlenmiş), hesap başına model başına tek yorum, şüpheli davranış tespiti. |
+| **Boş platform (cold start)** | Yorum olmazsa kullanıcı gelmez, kullanıcı gelmezse yorum olmaz. En büyük risk bu. | İlk 200–300 yorumu elle topla: kendi çevren, motosiklet Facebook grupları, Kaskus, model kulüpleri (ör. NMAX, Vario, BeAT kulüpleri), ojol sürücü toplulukları, bengkel'ler. |
+| **Sahte yorum** | Bayiler kendi motosikletlerini övüp rakipleri kötüleyebilir. | "Doğrulanmış alıcı" rozeti (STNK veya fatura fotoğrafı, kişisel bilgiler gizlenmiş), hesap başına model başına tek yorum, şüpheli davranış tespiti. |
 | **Hukuki risk** | Endonezya'da ITE yasası kapsamında markalar olumsuz yorumlar için şikayet açabiliyor. | Kullanım şartları, "kişisel deneyim" çerçevesi, moderasyon kuralları. **Yayından önce yerel bir avukata danışılmalı.** |
 | **Kişisel veri** | Endonezya'nın kişisel veri koruma yasası (UU PDP) yürürlükte. STNK fotoğrafları hassas veri. | Doğrulama fotoğrafı saklanmaz; onaydan sonra silinir. |
 | **Gelir modeli** | Reklam olmayacaksa nereden para gelecek? | Ancak trafik oluştuktan sonra düşünülür. Seçenekler: kullanıcıya premium rapor (ör. "bu fiyat iyi mi?" analizi), ikinci el alıcısına ekspertiz/sigorta yönlendirmesi (açıkça etiketlenmiş). Markaya veri satmak yorum yazanların güvenini sarsabilir. |
@@ -30,7 +34,7 @@ Endonezya'da araba almak isteyen birine, o arabanın gerçek sahiplerinin **öde
 **Aşama 1: gerçek kullanıcılarla ilk sürüm (kapalı beta)**
 - [x] Sunucu: Supabase (veritabanı, güvenlik kuralları, fotoğraf depolama)
 - [x] E-posta + şifre ile kayıt/giriş
-- [x] Yorum yazma, düzenleme, silme (fotoğraflar dahil); hesap başına araba başına tek yorum
+- [x] Yorum yazma, düzenleme, silme (fotoğraflar dahil); hesap başına model başına tek yorum
 - [x] Beğen/beğenme oyları (hesap başına tek oy)
 - [ ] **Gerçek iPhone'da test** (Expo Go)
 - [ ] Kendi e-posta servisi (SMTP) + alan adı → sonra "şifremi unuttum"u aç (kodu hazır, kapalı)
@@ -47,17 +51,17 @@ Endonezya'da araba almak isteyen birine, o arabanın gerçek sahiplerinin **öde
 **Aşama 2: güven ve keşif**
 - Doğrulanmış alıcı rozeti.
 - Benzer şikayetlerin gruplanması (ör. "pintu ringan" ve "pintunya tipis" aynı sorun sayılsın). Yapay zekayla özet: "Sahiplerin %40'ı kapılardan şikayet ediyor".
-- Model karşılaştırma (Avanza ve Xpander yan yana).
+- Model karşılaştırma (ör. NMAX ve PCX yan yana).
 - Kullanım süresine göre görünüm: 6. aydaki ve 3. yıldaki memnuniyet farkı.
 - Mağaza yayını (EAS Build ile App Store ve Google Play).
 
 **Aşama 3: genişleme**
-- Başka ülkeler (Malezya, Filipinler, Tayland). Aynı arabanın farklı pazarlardaki adlarını eşleştirmek gerekecek: Innova Zenix = Innova Hycross.
+- Başka ülkeler (Malezya, Filipinler, Tayland). Aynı modelin farklı pazarlardaki adlarını eşleştirmek gerekecek (ör. Honda BeAT / Dio / Vision gibi bölgesel isimler).
 - Para birimi ve yıl farkını hesaba katan ülke karşılaştırması.
-- Yeni kategoriler (motosiklet Endonezya'da çok büyük bir pazar, sonra telefon).
+- Yedek parça ve servis maliyeti bilgisi (model başına ortalama servis ücreti).
 
 ## Ölçülecek şeyler (yatırımcıya gösterilecekler)
 - Haftalık yeni yorum sayısı ve fotoğraflı yorumların oranı.
-- Araba sayfasını açanların ne kadarının sayfada 30 saniyeden fazla kaldığı.
+- Model sayfasını açanların ne kadarının sayfada 30 saniyeden fazla kaldığı.
 - Yorum yazanların ne kadarının 30 gün sonra hâlâ aktif olduğu.
 - En az 10 yorumu olan model sayısı (kapsama).

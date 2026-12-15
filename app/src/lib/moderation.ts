@@ -15,7 +15,7 @@ export async function reportReview(reviewId: string, reporterId: string, reason:
 
 export type PendingReview = {
   reviewId: string;
-  carId: string;
+  motorcycleId: string;
   authorName: string;
   body: string;
   status: 'published' | 'hidden';
@@ -28,7 +28,7 @@ type ReportRow = {
   id: string;
   reason: ReportReason;
   review_id: string;
-  reviews: { car_id: string; body: string; status: 'published' | 'hidden'; profiles: { display_name: string } | null } | null;
+  reviews: { motorcycle_id: string; body: string; status: 'published' | 'hidden'; profiles: { display_name: string } | null } | null;
 };
 
 /** Unresolved reports grouped by review, most-reported first. Moderators only (enforced by the database). */
@@ -36,7 +36,7 @@ export async function fetchPendingReports(): Promise<{ items: PendingReview[]; e
   if (!supabase) return { items: [] };
   const { data, error } = await supabase
     .from('review_reports')
-    .select('id, reason, review_id, reviews(car_id, body, status, profiles(display_name))')
+    .select('id, reason, review_id, reviews(motorcycle_id, body, status, profiles(display_name))')
     .eq('resolved', false)
     .order('created_at');
   if (error) return { items: [], error: error.message };
@@ -48,7 +48,7 @@ export async function fetchPendingReports(): Promise<{ items: PendingReview[]; e
       byReview.get(r.review_id) ??
       ({
         reviewId: r.review_id,
-        carId: r.reviews.car_id,
+        motorcycleId: r.reviews.motorcycle_id,
         authorName: r.reviews.profiles?.display_name ?? '—',
         body: r.reviews.body,
         status: r.reviews.status,

@@ -1,28 +1,28 @@
 import { createContext, useCallback, useContext, useEffect, useState, type ReactNode } from 'react';
 
-import { CARS } from '@/data/cars';
+import { MOTORCYCLES } from '@/data/motorcycles';
 import { supabase } from '@/lib/supabase';
-import type { BodyType, Car } from '@/types';
+import type { Category, Motorcycle } from '@/types';
 
 /**
- * The car catalog. Comes from the `cars` table when Supabase is configured,
- * otherwise from the built-in list in data/cars.ts.
+ * The bike catalog. Comes from the `motorcycles` table when Supabase is configured,
+ * otherwise from the built-in list in data/motorcycles.ts.
  */
 type CatalogStore = {
-  cars: Car[];
+  motorcycles: Motorcycle[];
   loading: boolean;
   error: string | null;
   reload: () => Promise<void>;
-  getCar: (id: string | undefined) => Car | undefined;
+  getMotorcycle: (id: string | undefined) => Motorcycle | undefined;
 };
 
 const CatalogContext = createContext<CatalogStore | null>(null);
 
-type CarRow = {
+type MotorcycleRow = {
   id: string;
   brand: string;
   model: string;
-  body_type: BodyType;
+  category: Category;
   generation: string;
   price_min_idr: number;
   price_max_idr: number;
@@ -30,7 +30,7 @@ type CarRow = {
 };
 
 export function CatalogProvider({ children }: { children: ReactNode }) {
-  const [cars, setCars] = useState<Car[]>(supabase ? [] : CARS);
+  const [motorcycles, setCars] = useState<Motorcycle[]>(supabase ? [] : MOTORCYCLES);
   const [loading, setLoading] = useState(!!supabase);
   const [error, setError] = useState<string | null>(null);
 
@@ -38,17 +38,17 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
     if (!supabase) return;
     setLoading(true);
     const { data, error: err } = await supabase
-      .from('cars')
-      .select('id, brand, model, body_type, generation, price_min_idr, price_max_idr, tint')
+      .from('motorcycles')
+      .select('id, brand, model, category, generation, price_min_idr, price_max_idr, tint')
       .order('brand');
     setError(err?.message ?? null);
     if (data)
       setCars(
-        (data as CarRow[]).map((r) => ({
+        (data as MotorcycleRow[]).map((r) => ({
           id: r.id,
           brand: r.brand,
           model: r.model,
-          bodyType: r.body_type,
+          category: r.category,
           generation: r.generation,
           priceMinIDR: Number(r.price_min_idr),
           priceMaxIDR: Number(r.price_max_idr),
@@ -62,8 +62,8 @@ export function CatalogProvider({ children }: { children: ReactNode }) {
     reload();
   }, [reload]);
 
-  const getCar = (id: string | undefined) => cars.find((c) => c.id === id);
-  return <CatalogContext.Provider value={{ cars, loading, error, reload, getCar }}>{children}</CatalogContext.Provider>;
+  const getMotorcycle = (id: string | undefined) => motorcycles.find((c) => c.id === id);
+  return <CatalogContext.Provider value={{ motorcycles, loading, error, reload, getMotorcycle }}>{children}</CatalogContext.Provider>;
 }
 
 export function useCatalog(): CatalogStore {

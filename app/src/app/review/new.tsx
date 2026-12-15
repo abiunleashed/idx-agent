@@ -28,17 +28,17 @@ const lines = (s: string) =>
     .filter(Boolean);
 
 export default function NewReviewScreen() {
-  const params = useLocalSearchParams<{ carId?: string; reviewId?: string }>();
+  const params = useLocalSearchParams<{ motorcycleId?: string; reviewId?: string }>();
   const theme = useTheme();
   const insets = useSafeAreaInsets();
   const { t } = useI18n();
   const { addReview, updateReview, deleteReview, reviews, myUserId } = useReviews();
-  const { cars, getCar } = useCatalog();
+  const { motorcycles, getMotorcycle } = useCatalog();
   const auth = useAuth();
   const [sending, setSending] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
-  const [carId, setCarId] = useState<string | undefined>(params.carId);
+  const [motorcycleId, setCarId] = useState<string | undefined>(params.motorcycleId);
   const [modelYear, setModelYear] = useState('');
   const [variant, setVariant] = useState('');
   const [condition, setCondition] = useState<'new' | 'used'>('new');
@@ -56,14 +56,14 @@ export default function NewReviewScreen() {
   const [confirmDelete, setConfirmDelete] = useState(false);
   const [compressing, setCompressing] = useState(false);
 
-  // Edit mode: opened from "edit my review", or the user picked a car they already reviewed.
+  // Edit mode: opened from "edit my review", or the user picked a bike they already reviewed.
   const editing =
     reviews.find((r) => r.id === params.reviewId && r.userId === myUserId) ??
-    (myUserId ? reviews.find((r) => r.carId === carId && r.userId === myUserId) : undefined);
+    (myUserId ? reviews.find((r) => r.motorcycleId === motorcycleId && r.userId === myUserId) : undefined);
 
   useEffect(() => {
     if (!editing) return;
-    setCarId(editing.carId);
+    setCarId(editing.motorcycleId);
     setModelYear(String(editing.modelYear));
     setVariant(editing.variant ?? '');
     setCondition(editing.condition);
@@ -85,7 +85,7 @@ export default function NewReviewScreen() {
   const year = parseInt(modelYear, 10);
   const price = parseFloat(priceMillions.replace(',', '.'));
   const missing: StringKey[] = [];
-  if (!getCar(carId)) missing.push('formCar');
+  if (!getMotorcycle(motorcycleId)) missing.push('formModel');
   if (!(year >= 1980 && year <= CURRENT_YEAR + 1)) missing.push('formModelYear');
   if (!(price > 0)) missing.push('formPricePaid');
   if (!overall) missing.push('formOverall');
@@ -112,11 +112,11 @@ export default function NewReviewScreen() {
     setPhotos((prev) => prev.map((p, j) => (j === i ? { ...p, ...patch } : p)));
 
   const submit = async () => {
-    if (missing.length > 0 || !carId || !worthIt || sending) return;
+    if (missing.length > 0 || !motorcycleId || !worthIt || sending) return;
     setSending(true);
     setSubmitError(null);
     const input = {
-      carId,
+      motorcycleId,
       modelYear: year,
       variant: variant.trim() || undefined,
       pricePaidIDR: Math.round(price * 1_000_000),
@@ -140,7 +140,7 @@ export default function NewReviewScreen() {
       );
       return;
     }
-    router.dismissTo({ pathname: '/car/[id]', params: { id: carId } });
+    router.dismissTo({ pathname: '/motor/[id]', params: { id: motorcycleId } });
   };
 
   const remove = async () => {
@@ -152,10 +152,10 @@ export default function NewReviewScreen() {
       setSubmitError(t('saveFailed') + (result.detail ? `\n(${result.detail})` : ''));
       return;
     }
-    router.dismissTo({ pathname: '/car/[id]', params: { id: editing.carId } });
+    router.dismissTo({ pathname: '/motor/[id]', params: { id: editing.motorcycleId } });
   };
 
-  // An account is required once a server is connected: one account, one review per car.
+  // An account is required once a server is connected: one account, one review per bike.
   if (auth.enabled && !auth.session) {
     return (
       <ThemedView style={[styles.flex, styles.gate]}>
@@ -166,7 +166,7 @@ export default function NewReviewScreen() {
     );
   }
 
-  const selectedCar = getCar(carId);
+  const selectedBike = getMotorcycle(motorcycleId);
 
   return (
     <ThemedView style={styles.flex}>
@@ -180,15 +180,15 @@ export default function NewReviewScreen() {
               <ThemedText type="small">{t('editNotice')}</ThemedText>
             </View>
           )}
-          <Section title={t('formCar')}>
-            {selectedCar && (params.carId || editing) ? (
+          <Section title={t('formModel')}>
+            {selectedBike && (params.motorcycleId || editing) ? (
               <ThemedText type="smallBold">
-                {selectedCar.brand} {selectedCar.model}
+                {selectedBike.brand} {selectedBike.model}
               </ThemedText>
             ) : (
               <View style={styles.wrap}>
-                {cars.map((c) => (
-                  <Chip key={c.id} label={`${c.brand} ${c.model}`} selected={c.id === carId} onPress={() => setCarId(c.id)} />
+                {motorcycles.map((c) => (
+                  <Chip key={c.id} label={`${c.brand} ${c.model}`} selected={c.id === motorcycleId} onPress={() => setCarId(c.id)} />
                 ))}
               </View>
             )}
@@ -204,7 +204,7 @@ export default function NewReviewScreen() {
               maxLength={4}
               half
             />
-            <Field label={t('formVariant')} value={variant} onChangeText={setVariant} placeholder="2.0 V HV" half />
+            <Field label={t('formVariant')} value={variant} onChangeText={setVariant} placeholder="ABS / CBS" half />
           </View>
 
           <Section title={t('formCondition')} style={styles.tight}>
@@ -212,8 +212,8 @@ export default function NewReviewScreen() {
               value={condition}
               onChange={setCondition}
               options={[
-                { value: 'new', label: t('newCar') },
-                { value: 'used', label: t('usedCar') },
+                { value: 'new', label: t('conditionNew') },
+                { value: 'used', label: t('conditionUsed') },
               ]}
             />
           </Section>
@@ -223,7 +223,7 @@ export default function NewReviewScreen() {
             value={priceMillions}
             onChangeText={setPriceMillions}
             keyboardType="decimal-pad"
-            placeholder="450"
+            placeholder="18,9"
           />
           <View style={styles.twoCols}>
             <Field label={t('formCity')} value={city} onChangeText={setCity} placeholder="Jakarta" half />

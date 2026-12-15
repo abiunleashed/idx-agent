@@ -10,13 +10,13 @@ import { useTheme } from '@/hooks/use-theme';
 import { useI18n } from '@/i18n';
 import { formatIDRRange, percent } from '@/lib/format';
 import { summarize } from '@/lib/stats';
-import type { Car, Review } from '@/types';
+import type { Motorcycle, Review } from '@/types';
 
 /**
  * Pinterest-style card. `imageHeight` varies per card so the two columns stagger.
  * Shows the first owner photo if one exists, otherwise a coloured placeholder.
  */
-export function CarCard({ car, reviews, imageHeight }: { car: Car; reviews: Review[]; imageHeight: number }) {
+export function MotorcycleCard({ bike, reviews, imageHeight }: { bike: Motorcycle; reviews: Review[]; imageHeight: number }) {
   const theme = useTheme();
   const { t } = useI18n();
   const summary = summarize(reviews);
@@ -24,15 +24,15 @@ export function CarCard({ car, reviews, imageHeight }: { car: Car; reviews: Revi
 
   return (
     <View style={styles.card}>
-      <Link href={{ pathname: '/car/[id]', params: { id: car.id } }} asChild>
+      <Link href={{ pathname: '/motor/[id]', params: { id: bike.id } }} asChild>
         <Pressable style={({ pressed }) => pressed && { opacity: 0.85 }}>
-          <View style={[styles.cover, { height: imageHeight, backgroundColor: car.tint }]}>
+          <View style={[styles.cover, { height: imageHeight, backgroundColor: bike.tint }]}>
             {photo ? (
               <Image source={{ uri: photo.uri }} style={StyleSheet.absoluteFill} contentFit="cover" />
             ) : (
               <View style={styles.coverText}>
-                <ThemedText style={styles.coverBrand}>{car.brand.toUpperCase()}</ThemedText>
-                <ThemedText style={styles.coverModel}>{car.model}</ThemedText>
+                <ThemedText style={styles.coverBrand}>{bike.brand.toUpperCase()}</ThemedText>
+                <ThemedText style={styles.coverModel}>{bike.model}</ThemedText>
               </View>
             )}
             {summary && (
@@ -51,7 +51,7 @@ export function CarCard({ car, reviews, imageHeight }: { car: Car; reviews: Revi
           </View>
           <View style={styles.meta}>
             <ThemedText type="smallBold" numberOfLines={1}>
-              {car.brand} {car.model}
+              {bike.brand} {bike.model}
             </ThemedText>
             {summary ? (
               <View style={styles.row}>
@@ -66,13 +66,13 @@ export function CarCard({ car, reviews, imageHeight }: { car: Car; reviews: Revi
               </ThemedText>
             )}
             <ThemedText style={styles.price} themeColor="textSecondary" numberOfLines={1}>
-              {formatIDRRange(car.priceMinIDR, car.priceMaxIDR)}
+              {formatIDRRange(bike.priceMinIDR, bike.priceMaxIDR)}
             </ThemedText>
           </View>
         </Pressable>
       </Link>
       <View style={styles.votes}>
-        <VoteButtons carId={car.id} />
+        <VoteButtons motorcycleId={bike.id} />
       </View>
     </View>
   );

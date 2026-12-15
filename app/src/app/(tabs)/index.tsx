@@ -3,7 +3,7 @@ import { useMemo, useState } from 'react';
 import { Pressable, ScrollView, StyleSheet, TextInput, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 
-import { CarCard } from '@/components/car-card';
+import { MotorcycleCard } from '@/components/motorcycle-card';
 import { ThemedText } from '@/components/themed-text';
 import { ThemedView } from '@/components/themed-view';
 import { Chip } from '@/components/ui';
@@ -12,9 +12,8 @@ import { useTheme } from '@/hooks/use-theme';
 import { useI18n } from '@/i18n';
 import { useCatalog } from '@/store/catalog';
 import { useReviews } from '@/store/reviews';
-import type { BodyType, Car } from '@/types';
+import { CATEGORIES, type Category, type Motorcycle } from '@/types';
 
-const BODY_TYPES: BodyType[] = ['mpv', 'suv', 'lcgc', 'hatchback', 'ev'];
 /** Cover heights cycle through these so the two columns stagger like Pinterest. */
 const COVER_HEIGHTS = [210, 160, 240, 180, 150, 220];
 
@@ -23,30 +22,30 @@ export default function FeedScreen() {
   const insets = useSafeAreaInsets();
   const { t } = useI18n();
   const { reviews, error: reviewsError, reload } = useReviews();
-  const { cars: catalog, loading, error: catalogError, reload: reloadCatalog } = useCatalog();
+  const { motorcycles: catalog, loading, error: catalogError, reload: reloadCatalog } = useCatalog();
   const [query, setQuery] = useState('');
-  const [bodyType, setBodyType] = useState<BodyType | 'all'>('all');
+  const [category, setBodyType] = useState<Category | 'all'>('all');
 
   const columns = useMemo(() => {
     const q = query.trim().toLowerCase();
-    const cars = catalog.filter(
-      (c) => (bodyType === 'all' || c.bodyType === bodyType) && (!q || `${c.brand} ${c.model}`.toLowerCase().includes(q)),
+    const motorcycles = catalog.filter(
+      (c) => (category === 'all' || c.category === category) && (!q || `${c.brand} ${c.model}`.toLowerCase().includes(q)),
     );
     // Most-reviewed first: that's where the useful information is.
-    const count = (c: Car) => reviews.filter((r) => r.carId === c.id).length;
-    cars.sort((a, b) => count(b) - count(a));
+    const count = (c: Motorcycle) => reviews.filter((r) => r.motorcycleId === c.id).length;
+    motorcycles.sort((a, b) => count(b) - count(a));
 
     // Masonry: put each card in whichever column is currently shorter.
-    const cols: { car: Car; height: number }[][] = [[], []];
+    const cols: { bike: Motorcycle; height: number }[][] = [[], []];
     const heights = [0, 0];
-    cars.forEach((car, i) => {
+    motorcycles.forEach((bike, i) => {
       const height = COVER_HEIGHTS[i % COVER_HEIGHTS.length];
       const target = heights[0] <= heights[1] ? 0 : 1;
-      cols[target].push({ car, height });
+      cols[target].push({ bike, height });
       heights[target] += height + 80;
     });
     return cols;
-  }, [query, bodyType, reviews, catalog]);
+  }, [query, category, reviews, catalog]);
 
   return (
     <ThemedView style={styles.flex}>
@@ -74,9 +73,9 @@ export default function FeedScreen() {
         />
 
         <ScrollView horizontal showsHorizontalScrollIndicator={false} contentContainerStyle={styles.chips}>
-          <Chip label={t('all')} selected={bodyType === 'all'} onPress={() => setBodyType('all')} />
-          {BODY_TYPES.map((b) => (
-            <Chip key={b} label={t(`bodyType_${b}`)} selected={bodyType === b} onPress={() => setBodyType(b)} />
+          <Chip label={t('all')} selected={category === 'all'} onPress={() => setBodyType('all')} />
+          {CATEGORIES.map((b) => (
+            <Chip key={b} label={t(`category_${b}`)} selected={category === b} onPress={() => setBodyType(b)} />
           ))}
         </ScrollView>
 
@@ -95,8 +94,8 @@ export default function FeedScreen() {
         <View style={styles.masonry}>
           {columns.map((col, ci) => (
             <View key={ci} style={styles.column}>
-              {col.map(({ car, height }) => (
-                <CarCard key={car.id} car={car} imageHeight={height} reviews={reviews.filter((r) => r.carId === car.id)} />
+              {col.map(({ bike, height }) => (
+                <MotorcycleCard key={bike.id} bike={bike} imageHeight={height} reviews={reviews.filter((r) => r.motorcycleId === bike.id)} />
               ))}
             </View>
           ))}

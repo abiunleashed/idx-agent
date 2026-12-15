@@ -1,18 +1,25 @@
 /**
  * Core domain model.
  *
- * A `Car` is a catalog entry (one model as sold in Indonesia).
- * A `Review` is one owner's experience with that car: what they paid,
+ * A `Motorcycle` is a catalog entry (one motorcycle model as sold in Indonesia).
+ * A `Review` is one owner's experience with that bike: what they paid,
  * whether it was worth it, and what they liked / disliked (with photos).
  */
 
-export type BodyType = 'mpv' | 'suv' | 'lcgc' | 'hatchback' | 'sedan' | 'ev';
+/**
+ * How motorcycles are grouped in Indonesia:
+ * matic (scooter), bebek (underbone/moped), sport (fully faired), naked (street),
+ * trail (dual-sport / off-road), klasik (retro), listrik (electric).
+ */
+export type Category = 'matic' | 'bebek' | 'sport' | 'naked' | 'trail' | 'klasik' | 'listrik';
 
-export type Car = {
+export const CATEGORIES: Category[] = ['matic', 'bebek', 'sport', 'naked', 'trail', 'klasik', 'listrik'];
+
+export type Motorcycle = {
   id: string;
   brand: string;
   model: string;
-  bodyType: BodyType;
+  category: Category;
   /** Years this generation has been sold, e.g. "2022–sekarang". */
   generation: string;
   /** Approximate new OTR (on-the-road) Jakarta price range, in rupiah. */
@@ -40,7 +47,7 @@ export type ReviewPhoto = {
 
 export type Review = {
   id: string;
-  carId: string;
+  motorcycleId: string;
   /** Account that wrote it; used to show edit/delete only to the author. */
   userId?: string;
   authorName: string;

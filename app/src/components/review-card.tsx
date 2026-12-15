@@ -68,7 +68,7 @@ export function ReviewCard({ review }: { review: Review }) {
         <Badge label={t(`worth_${review.worthIt}`)} color={worthColor} />
         <Badge label={review.wouldBuyAgain ? t('buyAgainYes') : t('buyAgainNo')} color={review.wouldBuyAgain ? 'positive' : 'negative'} />
         <Badge
-          label={`${t('paid')} ${formatIDR(review.pricePaidIDR)} · ${review.condition === 'new' ? t('newCar') : t('usedCar')}`}
+          label={`${t('paid')} ${formatIDR(review.pricePaidIDR)} · ${review.condition === 'new' ? t('conditionNew') : t('conditionUsed')}`}
           color="text"
         />
       </View>

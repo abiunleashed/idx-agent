@@ -5,30 +5,30 @@ import { supabase } from '@/lib/supabase';
 import { useAuth } from '@/store/auth';
 
 /**
- * Quick like / dislike on a car, open to anyone (owner or not).
+ * Quick like / dislike on a bike, open to anyone (owner or not).
  *
  * Kept separate from owner reviews on purpose: a tap from someone who has never
- * driven the car says "I like how it looks", not "it was worth the money".
+ * driven the bike says "I like how it looks", not "it was worth the money".
  * Mixing the two would dilute the owner data the app is built on.
  *
- * With Supabase: one vote per account per car (enforced by the database).
+ * With Supabase: one vote per account per bike (enforced by the database).
  * Demo mode: in memory only.
  */
 export type Vote = 'up' | 'down';
 
-type CarVotes = { up: number; down: number; mine: Vote | null };
-type VoteRow = { user_id: string; car_id: string; vote: Vote };
+type MotorcycleVotes = { up: number; down: number; mine: Vote | null };
+type VoteRow = { user_id: string; motorcycle_id: string; vote: Vote };
 
 type VotesStore = {
-  get: (carId: string) => CarVotes;
+  get: (motorcycleId: string) => MotorcycleVotes;
   /** Tapping the same vote again removes it; tapping the other one switches. */
-  toggle: (carId: string, vote: Vote) => void;
+  toggle: (motorcycleId: string, vote: Vote) => void;
 };
 
-const EMPTY: CarVotes = { up: 0, down: 0, mine: null };
+const EMPTY: MotorcycleVotes = { up: 0, down: 0, mine: null };
 const VotesContext = createContext<VotesStore | null>(null);
 
-function applyToggle(cur: CarVotes, vote: Vote): CarVotes {
+function applyToggle(cur: MotorcycleVotes, vote: Vote): MotorcycleVotes {
   const next = { ...cur };
   if (cur.mine) next[cur.mine] -= 1;
   next.mine = cur.mine === vote ? null : vote;
@@ -38,16 +38,16 @@ function applyToggle(cur: CarVotes, vote: Vote): CarVotes {
 
 export function VotesProvider({ children }: { children: ReactNode }) {
   const { userId, enabled: authEnabled } = useAuth();
-  const [votes, setVotes] = useState<Record<string, CarVotes>>({});
+  const [votes, setVotes] = useState<Record<string, MotorcycleVotes>>({});
 
   const load = useCallback(async () => {
     if (!supabase) return;
-    // Fine for the beta. Later: read the counts from the car_stats view instead of every row.
-    const { data, error } = await supabase.from('car_votes').select('user_id, car_id, vote');
+    // Fine for the beta. Later: read the counts from the motorcycle_stats view instead of every row.
+    const { data, error } = await supabase.from('motorcycle_votes').select('user_id, motorcycle_id, vote');
     if (error) return;
-    const next: Record<string, CarVotes> = {};
+    const next: Record<string, MotorcycleVotes> = {};
     for (const row of data as VoteRow[]) {
-      const v = (next[row.car_id] ??= { ...EMPTY });
+      const v = (next[row.motorcycle_id] ??= { ...EMPTY });
       v[row.vote] += 1;
       if (row.user_id === userId) v.mine = row.vote;
     }
@@ -58,29 +58,29 @@ export function VotesProvider({ children }: { children: ReactNode }) {
     load();
   }, [load]);
 
-  const toggle: VotesStore['toggle'] = (carId, vote) => {
+  const toggle: VotesStore['toggle'] = (motorcycleId, vote) => {
     if (authEnabled && !userId) {
       router.push('/sign-in');
       return;
     }
-    const cur = votes[carId] ?? EMPTY;
+    const cur = votes[motorcycleId] ?? EMPTY;
     const next = applyToggle(cur, vote);
-    setVotes((prev) => ({ ...prev, [carId]: next })); // update the screen immediately
+    setVotes((prev) => ({ ...prev, [motorcycleId]: next })); // update the screen immediately
 
     if (!supabase || !userId) return;
     const request = next.mine
-      ? supabase.from('car_votes').upsert({ user_id: userId, car_id: carId, vote: next.mine })
-      : supabase.from('car_votes').delete().match({ user_id: userId, car_id: carId });
+      ? supabase.from('motorcycle_votes').upsert({ user_id: userId, motorcycle_id: motorcycleId, vote: next.mine })
+      : supabase.from('motorcycle_votes').delete().match({ user_id: userId, motorcycle_id: motorcycleId });
     request.then(({ error }) => {
-      if (error) setVotes((prev) => ({ ...prev, [carId]: cur })); // undo if the server refused
+      if (error) setVotes((prev) => ({ ...prev, [motorcycleId]: cur })); // undo if the server refused
     });
   };
 
   return <VotesContext.Provider value={{ get: (id) => votes[id] ?? EMPTY, toggle }}>{children}</VotesContext.Provider>;
 }
 
-export function useCarVotes(carId: string) {
+export function useCarVotes(motorcycleId: string) {
   const ctx = useContext(VotesContext);
   if (!ctx) throw new Error('useCarVotes must be used inside <VotesProvider>');
-  return { ...ctx.get(carId), toggle: (v: Vote) => ctx.toggle(carId, v) };
+  return { ...ctx.get(motorcycleId), toggle: (v: Vote) => ctx.toggle(motorcycleId, v) };
 }

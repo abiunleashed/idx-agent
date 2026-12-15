@@ -24,7 +24,7 @@ export default function ModerationScreen() {
   const insets = useSafeAreaInsets();
   const { t } = useI18n();
   const auth = useAuth();
-  const { getCar } = useCatalog();
+  const { getMotorcycle } = useCatalog();
   const { reload: reloadReviews } = useReviews();
   const [items, setItems] = useState<PendingReview[] | null>(null);
   const [error, setError] = useState<string | null>(null);
@@ -70,16 +70,16 @@ export default function ModerationScreen() {
             )}
             {items.length === 0 && <ThemedText>{t('noReports')}</ThemedText>}
             {items.map((item) => {
-              const car = getCar(item.carId);
+              const bike = getMotorcycle(item.motorcycleId);
               return (
                 <View key={item.reviewId} style={[styles.card, { borderColor: theme.border }]}>
                   <View style={styles.row}>
                     <Badge label={`${item.total} ${t('reportsFor')}`} color="negative" />
                     {item.status === 'hidden' && <Badge label={t('hideReview')} color="textSecondary" />}
                   </View>
-                  <Link href={{ pathname: '/car/[id]', params: { id: item.carId } }}>
+                  <Link href={{ pathname: '/motor/[id]', params: { id: item.motorcycleId } }}>
                     <ThemedText type="smallBold" style={{ color: theme.accent }}>
-                      {car ? `${car.brand} ${car.model}` : item.carId}
+                      {bike ? `${bike.brand} ${bike.model}` : item.motorcycleId}
                     </ThemedText>
                   </Link>
                   <ThemedText type="small" themeColor="textSecondary">

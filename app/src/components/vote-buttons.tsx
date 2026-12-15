@@ -6,8 +6,8 @@ import { useTheme } from '@/hooks/use-theme';
 import { useI18n } from '@/i18n';
 import { useCarVotes } from '@/store/votes';
 
-export function VoteButtons({ carId, size = 'small' }: { carId: string; size?: 'small' | 'large' }) {
-  const { up, down, mine, toggle } = useCarVotes(carId);
+export function VoteButtons({ motorcycleId, size = 'small' }: { motorcycleId: string; size?: 'small' | 'large' }) {
+  const { up, down, mine, toggle } = useCarVotes(motorcycleId);
   const { t } = useI18n();
   const large = size === 'large';
 

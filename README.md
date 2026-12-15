@@ -2,15 +2,15 @@
 
 > *Sepadan* (Endonezce): "denk, karşılığını veren". Yani: parasına değdi mi?
 
-Bu, ürün odaklı ve reklamsız bir yorum uygulaması. Arayüzü Pinterest'e benziyor. İlk sürüm **Endonezya'da satılan arabalarla** başlıyor.
-Araba sahipleri şunları paylaşır:
+Bu, ürün odaklı ve reklamsız bir yorum uygulaması. Arayüzü Pinterest'e benziyor. Uygulama **sadece motosikletlere** odaklanıyor ve **Endonezya** pazarıyla başlıyor. Matik, bebek, sport, naked, trail, klasik ve elektrikli; her çeşit motosiklet.
+Motosiklet sahipleri şunları paylaşır:
 
-- arabayı **gerçekte kaça aldıklarını**,
+- motosikleti **gerçekte kaça aldıklarını**,
 - **parasına değip değmediğini** ve **tekrar alıp almayacaklarını**,
 - konu bazında puanlarını (malzeme/işçilik, konfor, yakıt, servis),
 - artılarını ve eksilerini, beğendikleri veya sorun yaşadıkları yerlerin **fotoğraflarıyla** birlikte.
 
-Arabayı almayı düşünen kişi bu bilgilerin özetini tek sayfada görür.
+Motosiklet almayı düşünen kişi bu bilgilerin özetini tek sayfada görür.
 
 Ürünle ilgili kararlar ve yol haritası: [`docs/PRODUCT.md`](docs/PRODUCT.md)
 
@@ -19,7 +19,7 @@ Arabayı almayı düşünen kişi bu bilgilerin özetini tek sayfada görür.
 | Ekran | Dosya |
 |---|---|
 | Keşfet akışı: Pinterest tarzı iki sütun, arama ve araç tipi filtresi | `app/src/app/(tabs)/index.tsx` |
-| Araba sayfası: ortalama puan, "değdi" yüzdesi, "tekrar alırdım" yüzdesi, ödenen fiyat ile sıfır fiyatının karşılaştırması, konu bazında puan çubukları, en sık geçen artılar/eksiler, fotoğraflar, yorumlar | `app/src/app/car/[id].tsx` |
+| Motosiklet sayfası: ortalama puan, "değdi" yüzdesi, "tekrar alırdım" yüzdesi, ödenen fiyat ile sıfır fiyatının karşılaştırması, konu bazında puan çubukları, en sık geçen artılar/eksiler, fotoğraflar, yorumlar | `app/src/app/motor/[id].tsx` |
 | Yorum yazma formu (fotoğraf ekleme ve fotoğrafı "iyi"/"sorun" olarak işaretleme dahil) | `app/src/app/review/new.tsx` |
 | Hakkında sayfası: ilkeler ve dil seçimi (Endonezce / Türkçe) | `app/src/app/(tabs)/about.tsx` |
 
@@ -62,5 +62,5 @@ Tarayıcıda açmak için aynı terminalde `w` tuşuna bas.
 
 - **Expo + React Native + TypeScript.** iOS ve Android için tek kod tabanı. Mağazalara EAS Build ile Mac gerekmeden yükleniyor.
 - **Expo Router.** Her ekran `app/src/app/` altında bir dosya.
-- Veri modeli: `app/src/types.ts`. Araba kataloğu: `app/src/data/cars.ts`. İstatistik hesapları: `app/src/lib/stats.ts`.
+- Veri modeli: `app/src/types.ts`. Motosiklet kataloğu: `app/src/data/motorcycles.ts` (sunucuda: `supabase/seed.sql`). İstatistik hesapları: `app/src/lib/stats.ts`.
 - Kontrol: `cd app && npx tsc --noEmit`

@@ -23,7 +23,7 @@ export default function RootLayout() {
                 <AnimatedSplashOverlay />
                 <Stack>
                   <Stack.Screen name="(tabs)" options={{ headerShown: false }} />
-                  <Stack.Screen name="car/[id]" options={{ title: '', headerBackTitle: '' }} />
+                  <Stack.Screen name="motor/[id]" options={{ title: '', headerBackTitle: '' }} />
                   <Stack.Screen name="review/new" options={{ presentation: 'modal', title: '' }} />
                   <Stack.Screen name="sign-in" options={{ presentation: 'modal', title: '' }} />
                   <Stack.Screen name="moderation" options={{ title: '' }} />
