@@ -74,7 +74,7 @@ export default function ModerationScreen() {
               return (
                 <View key={item.reviewId} style={[styles.card, { borderColor: theme.border }]}>
                   <View style={styles.row}>
-                    <Badge label={`${item.total} ${t('reportsFor')}`} color="negative" />
+                    <Badge label={`${item.total} ${item.total === 1 ? t('reportFor') : t('reportsFor')}`} color="negative" />
                     {item.status === 'hidden' && <Badge label={t('hideReview')} color="textSecondary" />}
                   </View>
                   <Link href={{ pathname: '/motor/[id]', params: { id: item.motorcycleId } }}>

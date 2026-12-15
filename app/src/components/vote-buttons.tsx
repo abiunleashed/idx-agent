@@ -4,10 +4,10 @@ import { ThemedText } from '@/components/themed-text';
 import { Spacing } from '@/constants/theme';
 import { useTheme } from '@/hooks/use-theme';
 import { useI18n } from '@/i18n';
-import { useCarVotes } from '@/store/votes';
+import { useMotorcycleVotes } from '@/store/votes';
 
 export function VoteButtons({ motorcycleId, size = 'small' }: { motorcycleId: string; size?: 'small' | 'large' }) {
-  const { up, down, mine, toggle } = useCarVotes(motorcycleId);
+  const { up, down, mine, toggle } = useMotorcycleVotes(motorcycleId);
   const { t } = useI18n();
   const large = size === 'large';
 

@@ -62,7 +62,7 @@ export default function AboutScreen() {
             onChange={setLang}
             options={[
               { value: 'id', label: 'Bahasa Indonesia' },
-              { value: 'tr', label: 'Türkçe' },
+              { value: 'en', label: 'English' },
             ]}
           />
         </Section>

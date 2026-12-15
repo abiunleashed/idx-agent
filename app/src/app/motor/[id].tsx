@@ -81,7 +81,7 @@ export default function MotorcycleScreen() {
               </View>
             </Section>
 
-            <Section title={`${summary.count} ${t('reviews')}`}>
+            <Section title={`${summary.count} ${summary.count === 1 ? t('review') : t('reviews')}`}>
               {ASPECTS.map((a) => (
                 <AspectBar key={a} label={t(`aspect_${a}`)} value={summary.aspects[a]} />
               ))}

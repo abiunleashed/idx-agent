@@ -21,7 +21,7 @@ Motosiklet almayı düşünen kişi bu bilgilerin özetini tek sayfada görür.
 | Keşfet akışı: Pinterest tarzı iki sütun, arama ve araç tipi filtresi | `app/src/app/(tabs)/index.tsx` |
 | Motosiklet sayfası: ortalama puan, "değdi" yüzdesi, "tekrar alırdım" yüzdesi, ödenen fiyat ile sıfır fiyatının karşılaştırması, konu bazında puan çubukları, en sık geçen artılar/eksiler, fotoğraflar, yorumlar | `app/src/app/motor/[id].tsx` |
 | Yorum yazma formu (fotoğraf ekleme ve fotoğrafı "iyi"/"sorun" olarak işaretleme dahil) | `app/src/app/review/new.tsx` |
-| Hakkında sayfası: ilkeler ve dil seçimi (Endonezce / Türkçe) | `app/src/app/(tabs)/about.tsx` |
+| Hakkında sayfası: ilkeler ve dil seçimi (Endonezce / İngilizce) | `app/src/app/(tabs)/about.tsx` |
 
 **Bilinen sınırlar:**
 - Giriş şimdilik e-posta ve şifreyle yapılıyor. Google, Apple ve telefon numarasıyla giriş sonra eklenecek.

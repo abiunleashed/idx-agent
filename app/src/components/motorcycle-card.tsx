@@ -57,7 +57,7 @@ export function MotorcycleCard({ bike, reviews, imageHeight }: { bike: Motorcycl
               <View style={styles.row}>
                 <Stars value={summary.avgOverall} size={12} />
                 <ThemedText type="small" themeColor="textSecondary">
-                  {summary.avgOverall.toFixed(1)} · {summary.count} {t('reviews')}
+                  {summary.avgOverall.toFixed(1)} · {summary.count} {summary.count === 1 ? t('review') : t('reviews')}
                 </ThemedText>
               </View>
             ) : (

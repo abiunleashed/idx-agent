@@ -79,8 +79,8 @@ export function VotesProvider({ children }: { children: ReactNode }) {
   return <VotesContext.Provider value={{ get: (id) => votes[id] ?? EMPTY, toggle }}>{children}</VotesContext.Provider>;
 }
 
-export function useCarVotes(motorcycleId: string) {
+export function useMotorcycleVotes(motorcycleId: string) {
   const ctx = useContext(VotesContext);
-  if (!ctx) throw new Error('useCarVotes must be used inside <VotesProvider>');
+  if (!ctx) throw new Error('useMotorcycleVotes must be used inside <VotesProvider>');
   return { ...ctx.get(motorcycleId), toggle: (v: Vote) => ctx.toggle(motorcycleId, v) };
 }
